@@ -1,7 +1,9 @@
 ---
-import Layout from "../layouts/Layout.astro"
+import Layout from "../layouts/Layout.astro";
+import App from "../Components/App";
+import '../styles/global.css';
 ---
 
 <Layout title="Clerk + Astro">
-  <p>Sign in to try Clerk out!</p>
+  <App client:load />
 </Layout>

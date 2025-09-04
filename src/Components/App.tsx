@@ -1,9 +1,17 @@
 import { SignInButton, UserButton } from '@clerk/clerk-react';
 import { Authenticated, Unauthenticated, AuthLoading } from 'convex/react';
 import { withConvexProvider } from '../lib/convex';
-import Content from "./Content";
+import RecordForm from './RecordForm';
+import "../../convex/_generated/api";
+import { useQuery } from 'convex/react';
+import { api } from '../../convex/_generated/api';
+import WeightList from './WeightList';
 
-function NavBarComponent() {
+function AppComponent() {
+    const getPictures = useQuery(api.files.list);
+
+    
+
     return (
         <main>
             <Unauthenticated>
@@ -11,7 +19,8 @@ function NavBarComponent() {
             </Unauthenticated>
             <Authenticated>
                 <UserButton />
-                <Content />
+                <RecordForm />
+                <WeightList />
             </Authenticated>
             <AuthLoading>
                 <p>Still loading</p>
@@ -20,5 +29,5 @@ function NavBarComponent() {
     );
 }
 
-const NavBar = withConvexProvider(NavBarComponent);
-export default NavBar;
+const App = withConvexProvider(AppComponent);
+export default App;

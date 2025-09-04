@@ -13,11 +13,14 @@
     "@astrojs/react": "^4.3.0",
     "@clerk/astro": "^2.11.7",
     "@clerk/clerk-react": "^5.44.0",
+    "@tailwindcss/vite": "^4.1.13",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.8",
+    "@xixixao/uploadstuff": "^0.0.5",
     "astro": "^5.13.4",
     "convex": "^1.26.1",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^4.1.13"
   }
 }
