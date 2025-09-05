@@ -1,8 +1,8 @@
 import { useQuery } from 'convex/react';
-import { api } from '../../convex/_generated/api'; // Adjust path as needed
+import { api } from '../../convex/_generated/api';
 
 const WeightList = () => {
-  const weights = useQuery(api.files.list); // Replace 'yourFileName' with your actual file name
+  const weights = useQuery(api.files.list);
 
   if (weights === undefined) {
     return <div>Loading...</div>;
@@ -36,7 +36,7 @@ const WeightList = () => {
           {/* Full size image link */}
           {record.url && (
             <button 
-              onClick={() => window.open(record.url, '_blank')}
+              onClick={() => window.open(record.url!, '_blank')}
               className="text-blue-500 text-sm hover:underline"
             >
               View Full Picture

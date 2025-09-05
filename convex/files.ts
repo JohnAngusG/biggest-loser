@@ -2,27 +2,6 @@ import { CreateOrganization } from '@clerk/clerk-react';
 import { query, mutation } from './_generated/server'
 import { v } from 'convex/values'
 
-
-export const getForCurrentUser = query({
-  args: {},
-  handler: async (ctx) => {
-    try {
-      const identity = await ctx.auth.getUserIdentity();
-      console.log("Got identity:", identity);
-
-      if (identity === null) {
-        throw new Error('Not authenticated')
-      }
-      
-      return await ctx.db.query('messages').collect();
-    } catch (error) {
-      console.error("Error in query:", error);
-      throw error;
-    }
-  },
-})
-
-
 export const generateUploadUrl = mutation({
   args: {},
   handler: async (ctx, args) => {
