@@ -30,7 +30,7 @@ const WeightList = () => {
           {/* Details */}
           <div className="flex-1">
             <div className="font-semibold text-lg">{record.weight} lbs</div>
-            <div className="text-sm text-gray-600">{record.date}</div>
+            <div className="text-sm text-gray-600">{new Date(record.date).toLocaleString()}</div>
           </div>
           
           {/* Full size image link */}
@@ -39,7 +39,7 @@ const WeightList = () => {
               onClick={() => window.open(record.url, '_blank')}
               className="text-blue-500 text-sm hover:underline"
             >
-              View Full Size
+              View Full Picture
             </button>
           )}
         </div>
