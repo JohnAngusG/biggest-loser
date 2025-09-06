@@ -1,34 +1,29 @@
-import { SignInButton, UserButton } from '@clerk/clerk-react';
-import { Authenticated, Unauthenticated, AuthLoading } from 'convex/react';
-import { withConvexProvider } from '../lib/convex';
-import RecordForm from './RecordForm';
-import "../../convex/_generated/api";
-import { useQuery } from 'convex/react';
-import { api } from '../../convex/_generated/api';
-import WeightList from './WeightList';
-import SoloChart from './SoloChart';
+import { SignInButton, UserButton } from "@clerk/clerk-react";
+import { Authenticated, Unauthenticated, AuthLoading } from "convex/react";
+import { withConvexProvider } from "../lib/convex";
+import RecordForm from "./RecordForm";
+import WeightList from "./WeightList";
+import SoloChart from "./SoloChart";
 
 function AppComponent() {
-    const getPictures = useQuery(api.files.list);
-
-    
-
-    return (
-        <main>
-            <Unauthenticated>
-                <SignInButton />
-            </Unauthenticated>
-            <Authenticated>
-                <UserButton />
-                <RecordForm />
-                <WeightList />
-                <SoloChart />
-            </Authenticated>
-            <AuthLoading>
-                <p>Still loading</p>
-            </AuthLoading>
-        </main>
-    );
+  return (
+    <main>
+      <Unauthenticated>
+        <SignInButton />
+      </Unauthenticated>
+      <Authenticated>
+        <UserButton />
+        <RecordForm />
+        <WeightList />
+        <SoloChart />
+      </Authenticated>
+      <AuthLoading>
+        <div className="flex flex-1 h-screen justify-center items-center mx-auto">
+          <span className="loading loading-spinner loading-xl"></span>
+        </div>
+      </AuthLoading>
+    </main>
+  );
 }
 
 const App = withConvexProvider(AppComponent);
