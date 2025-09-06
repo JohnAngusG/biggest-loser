@@ -2,6 +2,7 @@ import { useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { FormEvent } from "react";
 import { useRef, useState } from "react";
+import { requestFormReset } from "react-dom";
 
 const RecordForm = () => {
     const generateUploadUrl = useMutation(api.files.generateUploadUrl);
@@ -111,20 +112,14 @@ const RecordForm = () => {
 
             const { storageId } = await result.json();
 
-            // Save the weight record with validated data
+ 
             await saveRecord({ 
                 storageId: storageId, 
                 weight: parseFloat(weight), // Convert to number after validation
                 date: recordDate // Use the selected date/time
             });
 
-            // Reset form after successful submission
-            setSelectedImage(null);
-            setWeight('');
-            setRecordDate(new Date().toISOString().slice(0, 16));
-            setErrors({});
-            imageInput.current!.value = "";
-            
+            resetForm();            
             // Optional: Show success message
             alert("Weight record saved successfully!");
             
@@ -134,6 +129,15 @@ const RecordForm = () => {
         } finally {
             setIsSubmitting(false);
         }
+    }
+
+    const resetForm = () => {
+        setSelectedImage(null);
+        setWeight('');
+        setRecordDate(new Date().toISOString().slice(0, 16));
+        setErrors({});
+        imageInput.current!.value = "";
+            
     }
 
     return (
@@ -188,22 +192,27 @@ const RecordForm = () => {
                     className="btn btn-primary"
                 />
                 {selectedImage && (
-                    <span className="text-sm text-green-600 mt-1">
-                        Selected: {selectedImage.name}
-                    </span>
+                    <img
+                        src={URL.createObjectURL(selectedImage)}
+                        alt="preview image"
+                        className="mt-2 max-w-xs max-h-48 rounded"
+                    />
                 )}
             </div>
-
-            {/* Submit Button */}
-            <button
-                type="submit"
-                disabled={selectedImage === null || isSubmitting}
-                className={`btn ${
-                    selectedImage === null || isSubmitting ? "btn-disabled" : "btn-success"
-                }`}
-            >
-                {isSubmitting ? "Saving..." : "Save Weight Record"}
-            </button>
+            
+            <div className="flex flex-row gap-3">
+                <button
+                    type="submit"
+                    disabled={selectedImage === null || isSubmitting}
+                    className={`btn ${
+                        selectedImage === null || isSubmitting ? "btn-disabled" : "btn-success"
+                    }`}
+                >
+                    {isSubmitting ? "Saving..." : "Save Weight Record"}
+                </button>
+                <button className="btn btn-error" onClick={resetForm}>Reset</button>
+            </div>
+            
         </form>
     );
 }

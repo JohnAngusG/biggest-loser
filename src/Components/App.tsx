@@ -6,6 +6,7 @@ import "../../convex/_generated/api";
 import { useQuery } from 'convex/react';
 import { api } from '../../convex/_generated/api';
 import WeightList from './WeightList';
+import SoloChart from './SoloChart';
 
 function AppComponent() {
     const getPictures = useQuery(api.files.list);
@@ -21,6 +22,7 @@ function AppComponent() {
                 <UserButton />
                 <RecordForm />
                 <WeightList />
+                <SoloChart />
             </Authenticated>
             <AuthLoading>
                 <p>Still loading</p>

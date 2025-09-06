@@ -10,11 +10,9 @@ const WeightList = () => {
 
   return (
     <div className="space-y-4 p-4">
-      <h2 className="text-xl font-semibold mb-4">Weight Records</h2>
-      
+      <h2 className="text-xl font-semibold mb-4">Entries</h2>
       {weights.map((record) => (
         <div key={record._id} className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
-          {/* Thumbnail */}
           {record.url ? (
             <img 
               src={record.url} 
@@ -27,13 +25,11 @@ const WeightList = () => {
             </div>
           )}
           
-          {/* Details */}
           <div className="flex-1">
-            <div className="font-semibold text-lg">{record.weight} lbs</div>
+            <div className="font-semibold text-lg text-black">{record.weight} lbs</div>
             <div className="text-sm text-gray-600">{new Date(record.date).toLocaleString()}</div>
           </div>
           
-          {/* Full size image link */}
           {record.url && (
             <button 
               onClick={() => window.open(record.url!, '_blank')}
