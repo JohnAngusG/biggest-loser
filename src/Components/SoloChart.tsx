@@ -11,11 +11,9 @@ import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 
 const SoloChart = () => {
-  // Sample data matching your schema structure
-  const weightData = useQuery(api.files.list);
-  // Calculate progress metrics
 
-  // Format data for chart
+  const weightData = useQuery(api.files.list);
+
   const chartData = useMemo(() => {
     if (!weightData) return [];
     return weightData

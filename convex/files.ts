@@ -1,4 +1,3 @@
-import { CreateOrganization } from '@clerk/clerk-react';
 import { query, mutation } from './_generated/server'
 import { v } from 'convex/values'
 

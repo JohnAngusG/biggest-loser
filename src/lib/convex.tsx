@@ -23,7 +23,7 @@ export function withConvexProvider<Props extends JSX.IntrinsicAttributes>(
 ) {
   return function WithConvexProvider(props: Props) {
     return (
-        <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/">
+        <ClerkProvider publishableKey={PUBLISHABLE_KEY}>
             <ConvexProviderWithClerk client={client} useAuth={useAuth}>
                 <Component {...props} />
             </ConvexProviderWithClerk>
