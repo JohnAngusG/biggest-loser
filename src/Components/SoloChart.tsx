@@ -11,7 +11,6 @@ import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
 
 const SoloChart = () => {
-
   const weightData = useQuery(api.files.list);
 
   const chartData = useMemo(() => {

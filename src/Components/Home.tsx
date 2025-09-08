@@ -1,4 +1,3 @@
-
 import { Authenticated, Unauthenticated, AuthLoading } from "convex/react";
 import { withConvexProvider } from "../lib/convex";
 

@@ -27,7 +27,7 @@ const WeightList = () => {
               <span className="text-xs text-gray-400">No pic</span>
             </div>
           )}
-          
+
           <div className="flex-1">
             <div className="font-semibold text-lg text-black">
               {record.weight} lbs
