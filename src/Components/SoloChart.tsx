@@ -28,9 +28,9 @@ const SoloChart = () => {
   }, [weightData]);
 
   return (
-    <div className="p-6 max-w-4xl mx-auto bg-white">
+    <div className="p-6 bg-white w-full">
       <h1 className="text-3xl font-bold text-gray-800 mb-6">
-        Weight Progress Tracker
+        Weight Progress
       </h1>
       <div className="bg-gray-50 p-4 rounded-lg">
         <h2 className="text-xl font-semibold mb-4 text-black">

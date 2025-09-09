@@ -2,6 +2,8 @@
 const { title } = Astro.props;
 import NavBar from '../Components/NavBar.astro';
 import '../styles/global.css';
+
+const {userId} = Astro.locals.auth();
 ---
 
 <!doctype html>
@@ -14,7 +16,7 @@ import '../styles/global.css';
     <title>{title}</title>
   </head>
   <body>
-      <NavBar />
+      {userId && <NavBar />}
     <slot />
   </body>
 </html>

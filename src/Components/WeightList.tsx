@@ -3,7 +3,8 @@ import { api } from "../../convex/_generated/api";
 
 const WeightList = () => {
   const weights = useQuery(api.files.list);
-
+  weights?.reverse();
+  
   if (weights === undefined) {
     return <div>Loading...</div>;
   }
@@ -42,7 +43,7 @@ const WeightList = () => {
               onClick={() => window.open(record.url!, "_blank")}
               className="text-blue-500 text-sm hover:underline"
             >
-              View Full Picture
+              Full Picture
             </button>
           )}
         </div>

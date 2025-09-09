@@ -13,6 +13,7 @@
     "@astrojs/react": "^4.3.0",
     "@clerk/astro": "^2.11.7",
     "@clerk/clerk-react": "^5.44.0",
+    "@headlessui/react": "^2.2.7",
     "@tailwindcss/vite": "^4.1.13",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.8",
