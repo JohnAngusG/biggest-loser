@@ -13,10 +13,9 @@ type Weight = Doc<"weight">;
 
 type ChartProps = {
   weightData: Weight[] | undefined;
-}
+};
 
-const SoloChart = ({weightData} : ChartProps) => {
-
+const SoloChart = ({ weightData }: ChartProps) => {
   const chartData = useMemo(() => {
     if (!weightData) return [];
     return weightData
@@ -33,9 +32,7 @@ const SoloChart = ({weightData} : ChartProps) => {
 
   return (
     <div className="p-6 bg-white w-full">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">
-        Weight Progress
-      </h1>
+      <h1 className="text-3xl font-bold text-gray-800 mb-6">Weight Progress</h1>
       <div className="bg-gray-50 p-4 rounded-lg">
         <h2 className="text-xl font-semibold mb-4 text-black">
           Weight Over Time

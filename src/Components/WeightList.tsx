@@ -1,4 +1,5 @@
 import type { Doc } from "../../convex/_generated/dataModel";
+import Loading from "./Loading";
 
 type Weight = Doc<"weight">;
 
@@ -10,12 +11,9 @@ interface WeightListProps {
   weightData: WeightWithUrl[] | undefined;
 }
 
-
-const WeightList = ({weightData}: WeightListProps ) => {
-  weightData?.reverse();
-  
+const WeightList = ({ weightData }: WeightListProps) => {
   if (weightData === undefined) {
-    return <div>Loading...</div>;
+    return <Loading />;
   }
 
   return (
