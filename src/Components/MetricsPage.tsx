@@ -4,9 +4,13 @@ import WeightList from "./WeightList";
 import { api } from "../../convex/_generated/api";
 import { useQuery } from "convex/react";
 import RecordModal from "./RecordModal";
+import { useUser } from "@clerk/clerk-react";
 
-function MetricsComponent() {
-  const weightData = useQuery(api.files.list);
+function MetricsComponent() {  
+  const {user, isLoaded} = useUser();
+  const weightData = useQuery(api.files.list, 
+    isLoaded && user ? {} : "skip"
+  );
   const percent = weightData && weightData.length > 1 ? Math.round((((weightData[weightData.length - 1].weight - weightData[0].weight) / weightData[weightData.length - 1].weight) * 100) * 10) / 10 : null;
   
   return (
@@ -21,11 +25,11 @@ function MetricsComponent() {
           }           
         </div>
         <div className="flex-1 min-w-0">
-          <SoloChart/>
+          <SoloChart weightData={weightData}/>
         </div>
       </div>
       <div className="container mx-auto">
-        <WeightList/>
+        <WeightList weightData={weightData}/>
       </div>
     </main>
   );

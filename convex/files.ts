@@ -5,8 +5,7 @@ export const generateUploadUrl = mutation({
   args: {},
   handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();
-    console.log("Got identity:", identity);
-
+    
     if (identity === null) {
       throw new Error('Not authenticated, cannot generate URL');
     }
@@ -16,7 +15,6 @@ export const generateUploadUrl = mutation({
 
 
 export const saveWeightRecord = mutation({
-  // You can customize these as you like
   args: {
     storageId: v.id("_storage"),
     weight: v.number(),
@@ -43,8 +41,7 @@ export const list = query({
   args: {},
   handler: async (ctx) => {
     const identity = await ctx.auth.getUserIdentity();
-        
-    if (identity === null) {
+    if (!identity) {
       throw new Error('Not authenticated, cannot retrieve weight records');
     }
 

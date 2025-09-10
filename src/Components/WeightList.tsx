@@ -1,18 +1,27 @@
-import { useQuery } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import type { Doc } from "../../convex/_generated/dataModel";
 
-const WeightList = () => {
-  const weights = useQuery(api.files.list);
-  weights?.reverse();
+type Weight = Doc<"weight">;
+
+interface WeightWithUrl extends Weight {
+  url: string | null; // null when no progressPic
+}
+
+interface WeightListProps {
+  weightData: WeightWithUrl[] | undefined;
+}
+
+
+const WeightList = ({weightData}: WeightListProps ) => {
+  weightData?.reverse();
   
-  if (weights === undefined) {
+  if (weightData === undefined) {
     return <div>Loading...</div>;
   }
 
   return (
     <div className="space-y-4 p-4">
       <h2 className="text-xl font-semibold mb-4">Entries</h2>
-      {weights.map((record) => (
+      {weightData.map((record) => (
         <div
           key={record._id}
           className="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg"

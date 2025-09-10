@@ -2,7 +2,6 @@ import { useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { FormEvent } from "react";
 import { useRef, useState } from "react";
-import { requestFormReset } from "react-dom";
 
 const RecordForm = () => {
   const generateUploadUrl = useMutation(api.files.generateUploadUrl);

@@ -7,11 +7,15 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
-import { useQuery } from "convex/react";
-import { api } from "../../convex/_generated/api";
+import type { Doc } from "../../convex/_generated/dataModel";
 
-const SoloChart = () => {
-  const weightData = useQuery(api.files.list);
+type Weight = Doc<"weight">;
+
+type ChartProps = {
+  weightData: Weight[] | undefined;
+}
+
+const SoloChart = ({weightData} : ChartProps) => {
 
   const chartData = useMemo(() => {
     if (!weightData) return [];
