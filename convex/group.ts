@@ -43,7 +43,7 @@ export const joinGroupWithCode = mutation({
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity === null) {
-      throw new Error('Not authenticated, cannot create group');
+      throw new Error('Not authenticated, cannot join group');
     }
 
     const group = await ctx.db

@@ -4,7 +4,6 @@ import type { FormEvent } from "react";
 import { useState } from "react";
 
 const GroupForm = () => {
-  const createGroup = useMutation(api.group.createGroup);
   const [name, setName] = useState<string>("");
   const [description, setDescription] = useState<string>("");
 
@@ -14,6 +13,7 @@ const GroupForm = () => {
   // Validation functions
 
   const handleCreateGroup = async (event: FormEvent) => {
+    const createGroup = useMutation(api.group.createGroup);
     event.preventDefault();
     setIsCreating(true);
 
@@ -23,8 +23,6 @@ const GroupForm = () => {
         description: description,
       });
 
-      resetForm();
-      // Optional: Show success message
       alert("Group created successfully!");
     } catch (error) {
       console.error("Error creating group:", error);
@@ -34,16 +32,11 @@ const GroupForm = () => {
     }
   };
 
-  const resetForm = () => {
-    setDescription("");
-    setName("");
-    setErrors({});
-  };
 
   return (
     <form
       onSubmit={handleCreateGroup}
-      className="container flex flex-col justify-center items-center mx-auto gap-3"
+      className="flex flex-col justify-center items-center gap-3"
     >
       <div className="flex flex-col gap-2">
     
@@ -77,9 +70,6 @@ const GroupForm = () => {
             className={`border rounded px-2 py-1 border-gray-300"}`}
           />
         </div>
-      </div>
-
-      <div className="flex flex-row gap-3">
         <button
           type="submit"
           disabled={name === "" || isCreating || description === ""}
@@ -91,10 +81,8 @@ const GroupForm = () => {
         >
           {isCreating ? "Creating..." : "Create Group"}
         </button>
-        <button className="btn btn-error" onClick={resetForm}>
-          Reset
-        </button>
       </div>
+        
     </form>
   );
 };

@@ -4,11 +4,27 @@ import WeightList from "./WeightList";
 import { api } from "../../convex/_generated/api";
 import { useQuery } from "convex/react";
 import RecordModal from "./RecordModal";
-import { useUser } from "@clerk/clerk-react";
+import Loading from "./Loading";
 
 function MetricsComponent() {
-  const { user, isLoaded } = useUser();
-  const weightData = useQuery(api.files.list, isLoaded && user ? {} : "skip");
+  const weightData = useQuery(api.files.list);
+  console.log(weightData);
+
+
+  if(weightData === undefined){
+        return (
+            <Loading/>
+        )
+    }
+     if (weightData.length === 0) {
+    return (
+      <div className="flex flex-col justify-center items-center min-h-screen gap-4">
+        <p className="text-lg">No weight data found. Start by recording your first entry!</p>
+        <RecordModal />
+      </div>
+    );
+  }
+
 
   const percent =
     weightData && weightData.length > 1
@@ -18,8 +34,7 @@ function MetricsComponent() {
             100 *
             10,
         ) /
-          10) *
-        -1
+          10)
       : null;
 
   return (
@@ -42,18 +57,12 @@ function MetricsComponent() {
                 </div>
               </div>
 
-              {percent ? (
-                <div className="stat">
-                  <div className="stat-title">Percentage Lost</div>
-                  <div
-                    className={`stat-value ${percent > 0 ? "text-red-700" : "text-green-800"}`}
-                  >
-                    {percent}%
-                  </div>
+              <div className="stat">
+                <div className="stat-title">Percent Lost</div>
+                <div className={`stat-value ${percent !== null && percent > 0 ? "text-green-800" : "text-red-800"}`}>
+                  {percent !== null ? percent + "%" : "N/A"}
                 </div>
-              ) : (
-                <p>N/A</p>
-              )}
+              </div>
             </div>
           </div>
           <RecordModal />
