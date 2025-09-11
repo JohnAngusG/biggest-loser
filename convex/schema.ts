@@ -8,4 +8,11 @@ export default defineSchema({
     user: v.string(),
     weight: v.float64(),
   }),
+  group: defineTable({
+    name: v.string(),
+    description: v.string(),
+    members: v.array(v.string()),
+    createdBy: v.string(),
+    inviteCode: v.string()
+  }).index("by_inviteCode", ["inviteCode"])
 });

@@ -41,7 +41,7 @@ function MetricsComponent() {
                   {weightData && weightData[weightData.length - 1].weight} lbs
                 </div>
               </div>
-              
+
               {percent ? (
                 <div className="stat">
                   <div className="stat-title">Percentage Lost</div>
