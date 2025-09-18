@@ -7,7 +7,8 @@ export default defineSchema({
     progressPic: v.id("_storage"),
     user: v.string(),
     weight: v.float64(),
-  }),
+    name: v.optional(v.string())
+  }).index("by_userID", ["user"]),
   group: defineTable({
     name: v.string(),
     description: v.string(),

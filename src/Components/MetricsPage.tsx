@@ -46,14 +46,14 @@ function MetricsComponent() {
               <div className="stat">
                 <div className="stat-title">Initial Weight</div>
                 <div className="stat-value">
-                  {weightData && weightData[0].weight} lbs
+                  {weightData ? weightData[0].weight + ' lbs' : 'N/A'} 
                 </div>
               </div>
 
               <div className="stat">
                 <div className="stat-title">Current Weight</div>
                 <div className="stat-value">
-                  {weightData && weightData[weightData.length - 1].weight} lbs
+                  {weightData ? weightData[weightData.length - 1].weight + " lbs": 'N/A'} 
                 </div>
               </div>
 
@@ -68,11 +68,11 @@ function MetricsComponent() {
           <RecordModal />
         </div>
         <div className="flex-1 min-w-0">
-          <SoloChart weightData={weightData} />
+          {weightData && <SoloChart weightData={weightData} />}
         </div>
       </div>
       <div className="container mx-auto">
-        <WeightList weightData={weightData?.toReversed()} />
+        {weightData && <WeightList weightData={weightData?.toReversed()} />}
       </div>
     </main>
   );

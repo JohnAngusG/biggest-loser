@@ -1,5 +1,5 @@
-import { mutation, query } from './_generated/server';
-import { v } from 'convex/values';
+import { mutation, query, internalAction   } from './_generated/server';
+import { convexToJson, v } from 'convex/values';
 
 
 export const createGroup = mutation({
@@ -61,15 +61,50 @@ export const joinGroupWithCode = mutation({
   },
 });
 
+export const getGroupMetrics = query({
+  args: {
+    inviteCode: v.string()
+  },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+
+    if (identity === null) {
+      throw new Error('Not authenticated, cannot get group metrics');
+    }
+    
+    const group = await ctx.db
+      .query("group")
+      .withIndex("by_inviteCode", (q) => q.eq("inviteCode", args.inviteCode))
+      .unique();
+    
+    const results = [];
+
+    for (const userId of group!.members) {
+      const weights = await ctx.db
+        .query("weight")
+        .withIndex("by_userID", (q) => q.eq("user", userId))
+        .collect();
+
+      if (weights.length > 0) {
+        const sorted = weights.sort((a, b) => a.date.localeCompare(b.date));
+        results.push(weights);
+      }
+    }
+
+    return results;
+  }
+})
+
+
+
 export const getGroup = query({
   args: {},
   handler: async (ctx, args) => {
     const identity = await ctx.auth.getUserIdentity();
 
     if (identity === null) {
-      throw new Error('Not authenticated, cannot create group');
+      throw new Error('Not authenticated, cannot get group info');
     }
-
 
     const groups = await ctx.db.query("group").collect();
 

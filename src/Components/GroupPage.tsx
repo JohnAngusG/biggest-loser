@@ -5,12 +5,14 @@ import { api } from "../../convex/_generated/api";
 import GroupInvite from "./GroupInvite";
 import Loading from "./Loading";
 import JoinGroup from "./JoinGroup";
+import { useAuth } from "@clerk/clerk-react";
 
 
 function GroupPageComponent() {
-    const group = useQuery(api.group.getGroup);
+    const {isLoaded, isSignedIn} = useAuth();   
+    const group = useQuery(api.group.getGroup, isLoaded && isSignedIn ? {} : "skip");
 
-    if(group === undefined){
+    if(!isLoaded){
         return (
             <Loading/>
         )
@@ -19,10 +21,12 @@ function GroupPageComponent() {
     return (
         <main>
             {group 
-                ? <GroupInvite easyGroupID={group.inviteCode}/>  
-                : <div className="container mx-auto h-screen flex md:flex-row flex-col justify-center items-center gap-6">
-                    <GroupForm/>
-                    <JoinGroup/>
+                ?   <div className="container mx-auto">
+                        <GroupInvite easyGroupID={group.inviteCode}/>
+                    </div>  
+                :   <div className="container mx-auto h-screen flex md:flex-row flex-col justify-center items-center gap-6">
+                        <GroupForm/>
+                        <JoinGroup/>
                     </div> }
         </main>
     );

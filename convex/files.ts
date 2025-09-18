@@ -32,6 +32,7 @@ export const saveWeightRecord = mutation({
       user: identity.subject,
       weight: args.weight,
       date: args.date,
+      name: identity.name!
     });
   },
 });
