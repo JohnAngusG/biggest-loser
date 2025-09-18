@@ -9,11 +9,9 @@ const GroupForm = () => {
 
   const [errors, setErrors] = useState<{ weight?: string; date?: string }>({});
   const [isCreating, setIsCreating] = useState(false);
-
-  // Validation functions
+  const createGroup = useMutation(api.group.createGroup);
 
   const handleCreateGroup = async (event: FormEvent) => {
-    const createGroup = useMutation(api.group.createGroup);
     event.preventDefault();
     setIsCreating(true);
 
