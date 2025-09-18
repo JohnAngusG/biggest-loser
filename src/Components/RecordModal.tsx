@@ -27,12 +27,8 @@ export default function RecordModal() {
         onClose={() => setIsOpen(false)}
         className="relative z-50"
       >
-        <div className="fixed inset-0 flex w-screen items-center justify-center p-4">
-          <DialogPanel className="container mx-auto max-w-lg space-y-4 border bg-black p-12">
-            <DialogTitle className="font-bold">Weight Entry</DialogTitle>
-            <Description>
-              Enter your weight information and accompanying progress picture.
-            </Description>
+        <div className="container mx-auto fixed inset-0 flex w-screen items-center justify-center p-4">
+          <DialogPanel className=" max-w-lg space-y-4 borderp-12">
             <RecordForm />
           </DialogPanel>
         </div>

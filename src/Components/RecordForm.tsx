@@ -1,7 +1,7 @@
 import { useMutation } from "convex/react";
 import { api } from "../../convex/_generated/api";
 import type { FormEvent } from "react";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 const RecordForm = () => {
   const generateUploadUrl = useMutation(api.files.generateUploadUrl);
@@ -16,6 +16,11 @@ const RecordForm = () => {
   );
   const [errors, setErrors] = useState<{ weight?: string; date?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Force dark theme on component mount
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }, []);
 
   // Validation functions
   const validateWeight = (weightValue: string): string | null => {
@@ -137,89 +142,110 @@ const RecordForm = () => {
   };
 
   return (
-    <form
-      onSubmit={handleSendImage}
-      className="container flex flex-col justify-center items-center mx-auto gap-3"
-    >
-      <div className="flex flex-col gap-2">
-        {/* Date/Time Input */}
-        <div className="flex flex-col">
-          <label htmlFor="record-date" className="text-sm font-medium mb-1">
-            Date & Time
-          </label>
-          <input
-            id="record-date"
-            type="datetime-local"
-            value={recordDate}
-            onChange={handleDateChange}
-            ref={dateInput}
-            className={`border rounded px-2 py-1 ${errors.date ? "border-red-500" : "border-gray-300"}`}
-          />
-          {errors.date && (
-            <span className="text-red-500 text-xs mt-1">{errors.date}</span>
-          )}
+      <div className="card w-full max-w-md bg-base-200 shadow-xl">
+        <div className="card-body">
+          <h2 className="card-title text-base-content mb-6 justify-center">Weight Entry</h2>
+          <p className="text-base-content/70 text-sm mb-4 text-center">
+            Enter your weight information and accompanying progress picture.
+          </p>
+          
+          <form onSubmit={handleSendImage} className="space-y-4">
+            {/* Date/Time Input */}
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Date & Time</span>
+              </label>
+              <input
+                id="record-date"
+                type="datetime-local"
+                value={recordDate}
+                onChange={handleDateChange}
+                ref={dateInput}
+                className={`input input-bordered w-full ${
+                  errors.date ? "input-error" : ""
+                }`}
+              />
+              {errors.date && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.date}</span>
+                </label>
+              )}
+            </div>
+
+            {/* Weight Input */}
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Weight (lbs)</span>
+              </label>
+              <input
+                id="weight"
+                type="number"
+                step="0.1"
+                value={weight}
+                onChange={handleWeightChange}
+                placeholder="Enter your weight"
+                className={`input input-bordered w-full ${
+                  errors.weight ? "input-error" : ""
+                }`}
+              />
+              {errors.weight && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.weight}</span>
+                </label>
+              )}
+            </div>
+
+            {/* Image Input */}
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Progress Photo</span>
+              </label>
+              <input
+                id="weight-image"
+                type="file"
+                accept="image/*"
+                ref={imageInput}
+                onChange={(event) => setSelectedImage(event.target.files![0])}
+                disabled={selectedImage !== null}
+                className="file-input file-input-bordered file-input-primary w-full"
+              />
+              {selectedImage && (
+                <div className="mt-3">
+                  <img
+                    src={URL.createObjectURL(selectedImage)}
+                    alt="preview image"
+                    className="w-full h-48 object-cover rounded-lg"
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="card-actions justify-center mt-6 gap-3">
+              <button
+                type="submit"
+                disabled={selectedImage === null || isSubmitting}
+                className="btn btn-success"
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="loading loading-spinner loading-xs"></span>
+                    Saving...
+                  </>
+                ) : (
+                  "Save Weight Record"
+                )}
+              </button>
+              <button 
+                type="button" 
+                className="btn btn-error" 
+                onClick={resetForm}
+              >
+                Reset
+              </button>
+            </div>
+          </form>
         </div>
-
-        {/* Weight Input */}
-        <div className="flex flex-col">
-          <label htmlFor="weight" className="text-sm font-medium mb-1">
-            Weight (lbs)
-          </label>
-          <input
-            id="weight"
-            type="number"
-            step="0.1"
-            value={weight}
-            onChange={handleWeightChange}
-            placeholder="Enter your weight"
-            className={`border rounded px-2 py-1 ${errors.weight ? "border-red-500" : "border-gray-300"}`}
-          />
-          {errors.weight && (
-            <span className="text-red-500 text-xs mt-1">{errors.weight}</span>
-          )}
-        </div>
       </div>
-
-      {/* Image Input */}
-      <div className="flex flex-col">
-        <label htmlFor="weight-image" className="text-sm font-medium mb-1">
-          Progress Photo
-        </label>
-        <input
-          id="weight-image"
-          type="file"
-          accept="image/*"
-          ref={imageInput}
-          onChange={(event) => setSelectedImage(event.target.files![0])}
-          disabled={selectedImage !== null}
-          className="btn btn-primary"
-        />
-        {selectedImage && (
-          <img
-            src={URL.createObjectURL(selectedImage)}
-            alt="preview image"
-            className="mt-2 max-w-xs max-h-48 rounded"
-          />
-        )}
-      </div>
-
-      <div className="flex flex-row gap-3">
-        <button
-          type="submit"
-          disabled={selectedImage === null || isSubmitting}
-          className={`btn ${
-            selectedImage === null || isSubmitting
-              ? "btn-disabled"
-              : "btn-success"
-          }`}
-        >
-          {isSubmitting ? "Saving..." : "Save Weight Record"}
-        </button>
-        <button className="btn btn-error" onClick={resetForm}>
-          Reset
-        </button>
-      </div>
-    </form>
   );
 };
 
