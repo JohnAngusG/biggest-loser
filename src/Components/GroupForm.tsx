@@ -32,17 +32,15 @@ const GroupForm = () => {
     }
   };
 
-
   return (
     <form
       onSubmit={handleCreateGroup}
       className="flex flex-col justify-center items-center gap-3"
     >
       <div className="flex flex-col gap-2">
-    
         <div className="flex flex-col">
           <label htmlFor="name" className="text-sm font-medium mb-1">
-           Group Name
+            Group Name
           </label>
           <input
             id="name"
@@ -82,7 +80,6 @@ const GroupForm = () => {
           {isCreating ? "Creating..." : "Create Group"}
         </button>
       </div>
-        
     </form>
   );
 };

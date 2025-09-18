@@ -5,36 +5,36 @@ import { api } from "../../convex/_generated/api";
 import { useQuery } from "convex/react";
 import RecordModal from "./RecordModal";
 import Loading from "./Loading";
+import { useAuth } from "@clerk/clerk-react";
 
 function MetricsComponent() {
-  const weightData = useQuery(api.files.list);
-  console.log(weightData);
+  const { isLoaded, isSignedIn } = useAuth();
+  const weightData = useQuery(api.files.list, isLoaded && isSignedIn ? {} : "skip");
 
 
-  if(weightData === undefined){
-        return (
-            <Loading/>
-        )
-    }
-     if (weightData.length === 0) {
+  if (!isLoaded) {
+    return <Loading />;
+  }
+
+  if (weightData === null) {
     return (
       <div className="flex flex-col justify-center items-center min-h-screen gap-4">
-        <p className="text-lg">No weight data found. Start by recording your first entry!</p>
+        <p className="text-lg">
+          No weight data found. Start by recording your first entry!
+        </p>
         <RecordModal />
       </div>
     );
   }
 
-
   const percent =
     weightData && weightData.length > 1
-      ? (Math.round(
+      ? Math.round(
           ((weightData[0].weight - weightData[weightData.length - 1].weight) /
             weightData[0].weight) *
             100 *
             10,
-        ) /
-          10)
+        ) / 10
       : null;
 
   return (
@@ -46,20 +46,24 @@ function MetricsComponent() {
               <div className="stat">
                 <div className="stat-title">Initial Weight</div>
                 <div className="stat-value">
-                  {weightData ? weightData[0].weight + ' lbs' : 'N/A'} 
+                  {weightData ? weightData[0].weight + " lbs" : "N/A"}
                 </div>
               </div>
 
               <div className="stat">
                 <div className="stat-title">Current Weight</div>
                 <div className="stat-value">
-                  {weightData ? weightData[weightData.length - 1].weight + " lbs": 'N/A'} 
+                  {weightData
+                    ? weightData[weightData.length - 1].weight + " lbs"
+                    : "N/A"}
                 </div>
               </div>
 
               <div className="stat">
                 <div className="stat-title">Percent Lost</div>
-                <div className={`stat-value ${percent !== null && percent > 0 ? "text-green-800" : "text-red-800"}`}>
+                <div
+                  className={`stat-value ${percent !== null && percent > 0 ? "text-green-800" : "text-red-800"}`}
+                >
                   {percent !== null ? percent + "%" : "N/A"}
                 </div>
               </div>
