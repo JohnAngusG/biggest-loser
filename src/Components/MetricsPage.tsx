@@ -9,8 +9,10 @@ import { useAuth } from "@clerk/clerk-react";
 
 function MetricsComponent() {
   const { isLoaded, isSignedIn } = useAuth();
-  const weightData = useQuery(api.files.list, isLoaded && isSignedIn ? {} : "skip");
-
+  const weightData = useQuery(
+    api.files.list,
+    isLoaded && isSignedIn ? {} : "skip",
+  );
 
   if (!isLoaded) {
     return <Loading />;

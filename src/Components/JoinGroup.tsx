@@ -7,11 +7,9 @@ const JoinGroup = () => {
   const [easyID, setEasyID] = useState<string>("");
   const joinGroup = useMutation(api.group.joinGroupWithCode);
 
-
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     try {
-      
       joinGroup({
         inviteCode: easyID,
       });

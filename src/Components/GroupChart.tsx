@@ -49,10 +49,10 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
     // Collect all unique dates (ISO strings) and sort ascending
     const dateSet = new Set<string>();
     groupData.forEach((uw) =>
-      uw.forEach((entry) => dateSet.add(new Date(entry.date).toISOString()))
+      uw.forEach((entry) => dateSet.add(new Date(entry.date).toISOString())),
     );
     const sortedDates = Array.from(dateSet).sort(
-      (a, b) => Date.parse(a) - Date.parse(b)
+      (a, b) => Date.parse(a) - Date.parse(b),
     );
 
     // Build chart rows: { date: iso, formattedDate, u_<id>: number|null, ... }
@@ -79,11 +79,16 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
   const min = Math.min(...allWeights);
   const max = Math.max(...allWeights);
   const padding = Math.max(2, Math.round((max - min) * 0.08));
-  const yDomain: [number, number] = [Math.floor(min - padding), Math.ceil(max + padding)];
+  const yDomain: [number, number] = [
+    Math.floor(min - padding),
+    Math.ceil(max + padding),
+  ];
 
   return (
     <div className="p-6 bg-white w-full">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">Group Weight Progress</h1>
+      <h1 className="text-3xl font-bold text-gray-800 mb-6">
+        Group Weight Progress
+      </h1>
       <div className="bg-gray-50 p-4 rounded-lg">
         <ResponsiveContainer width="100%" height={400}>
           <LineChart
@@ -92,7 +97,11 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
             {/* X-axis uses the combined timeline */}
-            <XAxis dataKey="formattedDate" stroke="#666" tick={{ fontSize: 12 }} />
+            <XAxis
+              dataKey="formattedDate"
+              stroke="#666"
+              tick={{ fontSize: 12 }}
+            />
             <YAxis
               domain={yDomain}
               stroke="#666"
@@ -119,13 +128,13 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
             {users.map((u, idx) => (
               <Line
                 key={u.id}
-                dataKey={u.key}         // unique series field
-                name={u.name}          // label shown in legend
+                dataKey={u.key} // unique series field
+                name={u.name} // label shown in legend
                 stroke={COLORS[idx % COLORS.length]}
                 strokeWidth={2}
                 dot={{ r: 3 }}
                 activeDot={{ r: 5 }}
-                connectNulls={true}   // do NOT connect across missing points (keeps gaps)
+                connectNulls={true} // do NOT connect across missing points (keeps gaps)
                 isAnimationActive={false}
               />
             ))}
