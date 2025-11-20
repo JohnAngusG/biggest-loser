@@ -9,8 +9,14 @@
     "astro": "astro"
   },
   "dependencies": {
+<<<<<<< HEAD
     "@astrojs/node": "9.4.4",
     "@astrojs/react": "4.4.0",
+=======
+    "@astrojs/node": "^9.4.3",
+    "@astrojs/react": "^4.3.0",
+    "@astrojs/vercel": "^8.2.7",
+>>>>>>> master
     "@clerk/astro": "^2.11.7",
     "@clerk/clerk-react": "^5.44.0",
     "@headlessui/react": "^2.2.7",

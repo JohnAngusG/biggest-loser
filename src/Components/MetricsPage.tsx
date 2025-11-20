@@ -18,7 +18,7 @@ function MetricsComponent() {
     return <Loading />;
   }
 
-  if (weightData === null) {
+  if (!weightData || weightData.length === 0) {
     return (
       <div className="flex flex-col justify-center items-center min-h-screen gap-4">
         <p className="text-lg">
