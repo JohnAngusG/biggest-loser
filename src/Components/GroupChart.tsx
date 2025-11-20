@@ -14,7 +14,7 @@ import type { Doc } from "../../convex/_generated/dataModel";
 type Weight = Doc<"weight">;
 
 type GroupChartProps = {
-  groupData: Weight[][]; // array of users, each with their weights
+  groupData: Weight[][];
 };
 
 const COLORS = [
@@ -28,25 +28,21 @@ const COLORS = [
 
 const GroupChart = ({ groupData }: GroupChartProps) => {
   const { chartData, users } = useMemo(() => {
-    // users: [{ id, name, key }]
     const users = groupData.map((uw) => ({
       id: uw[uw.length - 1].user,
       name: uw[uw.length - 1].name?.split(" ")[0],
-      key: `u_${uw[0].user}`, // unique field name in chart rows
+      key: `u_${uw[0].user}`,
     }));
 
-    // Build a date->weight map per user for quick lookup
     const userMaps = groupData.map((uw) => {
       const m = new Map<string, number>();
       uw.forEach((entry) => {
-        // normalize to ISO date string so keys are consistent
         const iso = new Date(entry.date).toISOString();
         m.set(iso, entry.weight);
       });
       return m;
     });
 
-    // Collect all unique dates (ISO strings) and sort ascending
     const dateSet = new Set<string>();
     groupData.forEach((uw) =>
       uw.forEach((entry) => dateSet.add(new Date(entry.date).toISOString())),
@@ -55,7 +51,6 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
       (a, b) => Date.parse(a) - Date.parse(b),
     );
 
-    // Build chart rows: { date: iso, formattedDate, u_<id>: number|null, ... }
     const chartData = sortedDates.map((iso) => {
       const row: any = {
         date: iso,
@@ -66,7 +61,7 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
       };
       users.forEach((u, idx) => {
         const val = userMaps[idx].get(iso);
-        row[u.key] = typeof val === "number" ? val : null; // null => gap
+        row[u.key] = typeof val === "number" ? val : null;
       });
       return row;
     });
@@ -74,7 +69,6 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
     return { chartData, users };
   }, [groupData]);
 
-  // optional y-domain padding so lines don't sit on the edge
   const allWeights = groupData.flatMap((uw) => uw.map((e) => e.weight));
   const min = Math.min(...allWeights);
   const max = Math.max(...allWeights);
@@ -96,7 +90,6 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
             margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" />
-            {/* X-axis uses the combined timeline */}
             <XAxis
               dataKey="formattedDate"
               stroke="#666"
@@ -114,13 +107,11 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
             />
             <Tooltip
               labelFormatter={(label) =>
-                // format tooltip base label (which is formattedDate)
                 `${label}`
               }
             />
             <Legend
               formatter={(value, entry) => (
-                // color the legend label with the same stroke color
                 <span style={{ color: (entry as any).color }}>{value}</span>
               )}
             />
@@ -128,13 +119,13 @@ const GroupChart = ({ groupData }: GroupChartProps) => {
             {users.map((u, idx) => (
               <Line
                 key={u.id}
-                dataKey={u.key} // unique series field
-                name={u.name} // label shown in legend
+                dataKey={u.key}
+                name={u.name} 
                 stroke={COLORS[idx % COLORS.length]}
                 strokeWidth={2}
                 dot={{ r: 3 }}
                 activeDot={{ r: 5 }}
-                connectNulls={true} // do NOT connect across missing points (keeps gaps)
+                connectNulls={true}
                 isAnimationActive={false}
               />
             ))}
